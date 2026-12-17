@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Infinity_XO.h"
 #include "Memory_XO.h"
+#include "Misere_XO.h"
 #include "Numerical_XO.h"
 #include "XO_Game.h"
 #include <iostream>
@@ -24,7 +25,6 @@ void play_numerical_xo() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
-
 void play_memory_xo() {
     auto ui = std::make_shared<MemoryXOConsoleUI>();
     auto board = std::make_shared<MemoryXOBoard>();
@@ -43,6 +43,15 @@ void play_infinity_xo() {
     game.run();
 }
 
+void play_misere_xo() {
+    auto ui = std::make_shared<MisereXOConsoleUI>();
+    auto board = std::make_shared<MisereXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n====================================\n"
@@ -52,6 +61,7 @@ int main() {
                   << "2. Numerical Tic-Tac-Toe (3x3)\n"
                   << "3. Memory Tic-Tac-Toe (3x3)\n"
                   << "4. Infinity Tic-Tac-Toe (3x3)\n"
+                  << "5. Misere Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -76,6 +86,9 @@ int main() {
             break;
         case 4:
             play_infinity_xo();
+            break;
+        case 5:
+            play_misere_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
