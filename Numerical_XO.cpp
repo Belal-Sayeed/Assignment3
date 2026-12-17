@@ -23,8 +23,6 @@ bool NumericalXOBoard::update_board(const bgf::Move<int>& move) {
         return false;
     }
 
-    // Even move count (0, 2, 4, ...) = Player 1 (odd numbers)
-    // Odd move count (1, 3, 5, ...)  = Player 2 (even numbers)
     bool is_odd_turn = (n_moves % 2 == 0);
     if ((sym % 2 == 1) != is_odd_turn) {
         return false;
