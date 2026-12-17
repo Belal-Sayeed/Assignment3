@@ -1,4 +1,5 @@
 #include "BoardGame_Framework.h"
+#include "Four_In_A_Row_XO.h"
 #include "Infinity_XO.h"
 #include "Memory_XO.h"
 #include "Misere_XO.h"
@@ -25,6 +26,7 @@ void play_numerical_xo() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+
 void play_memory_xo() {
     auto ui = std::make_shared<MemoryXOConsoleUI>();
     auto board = std::make_shared<MemoryXOBoard>();
@@ -52,6 +54,15 @@ void play_misere_xo() {
     game.run();
 }
 
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n====================================\n"
@@ -62,6 +73,7 @@ int main() {
                   << "3. Memory Tic-Tac-Toe (3x3)\n"
                   << "4. Infinity Tic-Tac-Toe (3x3)\n"
                   << "5. Misere Tic-Tac-Toe (3x3)\n"
+                  << "6. Four-in-a-row (6x7)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -89,6 +101,9 @@ int main() {
             break;
         case 5:
             play_misere_xo();
+            break;
+        case 6:
+            play_four_in_a_row();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
